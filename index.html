@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Product Filter</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: #fff;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 400px;
+        }
+
+        h1 {
+            text-align: left;
+            color: #333;
+            font-size: 1.5rem;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .filter-controls {
+            margin-bottom: 20px;
+        }
+
+        .filter-controls label {
+            font-weight: bold;
+        }
+
+        .filter-controls select {
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .product-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .product-item {
+            padding: 10px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Product List</h1>
+        <div class="filter-controls">
+            <label for="category-filter">Filter by Category:</label>
+            <select id="category-filter">
+                <option value="all">All</option>
+                <option value="clothing">Clothing</option>
+                <option value="electronics">Electronics</option>
+                <option value="books">Books</option>
+            </select>
+        </div>
+
+        <div id="product-list" class="product-list">
+            </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const products = [
+                { name: 'T-Shirt', category: 'clothing' },
+                { name: 'Jeans', category: 'clothing' },
+                { name: 'Headphones', category: 'electronics' },
+                { name: 'Smartphone', category: 'electronics' },
+                { name: 'Novel', category: 'books' },
+                { name: 'Cookbook', category: 'books' }
+            ];
+
+            const productListContainer = document.getElementById('product-list');
+            const filterDropdown = document.getElementById('category-filter');
+
+            const renderProducts = (filteredProducts) => {
+                productListContainer.innerHTML = '';
+                filteredProducts.forEach(product => {
+                    const productDiv = document.createElement('div');
+                    productDiv.className = 'product-item';
+                    productDiv.textContent = product.name;
+                    productListContainer.appendChild(productDiv);
+                });
+            };
+
+            renderProducts(products);
+
+            filterDropdown.addEventListener('change', (event) => {
+                const selectedCategory = event.target.value;
+                let filteredProducts = products;
+
+                if (selectedCategory !== 'all') {
+                    filteredProducts = products.filter(product => product.category === selectedCategory);
+                }
+
+                renderProducts(filteredProducts);
+            });
+
+        });
+    </script>
+</body>
+</html>
